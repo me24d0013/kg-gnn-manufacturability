@@ -1,0 +1,33 @@
+{
+  "seed": 20261221,
+  "n": 200,
+  "noise_sd": 0.05,
+  "eta_coef": {
+    "oh_convex": 2.0,
+    "thin_exp": 1.2,
+    "thin_rate": 5.0,
+    "sup_lin": -1.0,
+    "defect_softmin": 2.5,
+    "softmin_tau": 0.1,
+    "oh_x_lof": 1.0,
+    "ved_lin": 0.3,
+    "centre": 2.5
+  },
+  "metrics": [
+    "g_oh",
+    "g_sup",
+    "g_thin",
+    "q_LoF",
+    "q_KH",
+    "q_VED"
+  ],
+  "benefit": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+  ],
+  "generator": "umi.generate_alternatives"
+}

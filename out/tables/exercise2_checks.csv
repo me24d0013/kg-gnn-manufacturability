@@ -1,0 +1,54 @@
+check,quantity,value
+1,AHP lambda_max,6.067898991408319
+1,AHP CI,0.013579798281663714
+1,AHP CR,0.010951450227148156
+1,AHP CR < 0.1,1.0
+1,"CRITIC sigma_g_oh (all rows, ddof=1)",0.2232606835877479
+1,"CRITIC r(g_oh,g_oh)",1.0
+1,"CRITIC r(g_oh,g_sup)",0.8585905793452803
+1,"CRITIC r(g_oh,g_thin)",-0.05258081495941912
+1,"CRITIC r(g_oh,q_LoF)",0.12134338092939038
+1,"CRITIC r(g_oh,q_KH)",0.03187039377921341
+1,"CRITIC r(g_oh,q_VED)",0.012212734448820036
+1,"CRITIC sum_l (1 - r_g_oh,l)",4.028563726456715
+1,CRITIC C_g_oh = sigma * sum,0.8994198914455312
+1,CRITIC sum_j C_j,6.9866172812486935
+1,CRITIC w_g_oh by hand,0.12873467305264805
+1,CRITIC w_g_oh umi.critic_weights,0.12873467305264807
+1,|hand - code|,2.7755575615628914e-17
+2,UMI Sobol ST g_oh,0.20026050688023853
+2,UMI Sobol ST g_sup,0.06137664495277428
+2,UMI Sobol ST g_thin,0.1509368270582571
+2,UMI Sobol ST q_LoF,0.4171454954359321
+2,UMI Sobol ST q_KH,0.15756915773154737
+2,UMI Sobol ST q_VED,0.013016994886413807
+2,eta sum|coef| g_oh,3.0
+2,eta sum|coef| g_sup,1.0
+2,eta sum|coef| g_thin,1.2
+2,eta sum|coef| q_LoF,3.5
+2,eta sum|coef| q_KH,2.5
+2,eta sum|coef| q_VED,0.3
+2,eta Sobol ST g_oh,0.2625175616990464
+2,eta Sobol ST g_sup,0.016870122955885358
+2,eta Sobol ST g_thin,0.07301644669663897
+2,eta Sobol ST q_LoF,0.4661812030862834
+2,eta Sobol ST q_KH,0.25027046259283403
+2,eta Sobol ST q_VED,0.008225862348523853
+2,top by UMI Sobol: q_LoF,3.0
+2,top by eta sum|coef|: q_LoF,3.0
+2,top by eta Sobol ST: q_LoF,3.0
+2,UMI top == eta top (both criteria),1.0
+3,fold 0 train rho (sum),0.9467654986522911
+3,fold 0 test rho,0.950656660412758
+3,fold 1 train rho (sum),0.9555805077206564
+3,fold 1 test rho,0.9292682926829269
+3,fold 2 train rho (sum),0.9471368123294557
+3,fold 2 test rho,0.951782363977486
+3,fold 3 train rho (sum),0.9447622061134362
+3,fold 3 test rho,0.9622889305816135
+3,fold 4 train rho (sum),0.9521973514590414
+3,fold 4 test rho,0.9020637898686679
+3,mean train rho,0.9492884752549762
+3,mean test rho,0.9392120075046904
+3,sd test rho,0.023981273208106425
+3,mean train - test,0.010076467750285723

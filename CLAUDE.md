@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Early-stage doctoral research codebase (DfAM Lab, Mechanical Engineering). As of this writing `src/` and `out/` are empty and there are no commits: no package layout, build config, or tests exist yet. Update this file once real structure lands.
+Early-stage doctoral research codebase (DfAM Lab, Mechanical Engineering). Flat modules in `src/` (pytest puts `src` on the path via `pyproject.toml`), tests in `tests/`:
+- `metrics.py`, `parts.py`: O1 geometry metrics g_oh, g_thin, g_cav (§3.3) and the hand-made test parts.
+- `umi.py`: the O1 UMI pipeline on synthetic data (§3.5–3.9). It covers min-max normalisation, CRITIC and AHP weights (the editable matrix is `config/ahp_pairwise.csv`), weighted sum and weighted geometric aggregation, eq. 1.2 calibration nested in k-fold CV, and Sobol indices.
 
 The project's specification lives in `docs/DfAM_KG_Study_Guide.pdf`: *Knowledge Graph-Based Manufacturability Assessment for Early-Stage Design Decision Support in Laser Powder Bed Fusion (LPBF)*. Treat it as the source of truth for terminology and method. Its research objectives map naturally onto code modules:
 

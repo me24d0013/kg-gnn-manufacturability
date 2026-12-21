@@ -1,0 +1,7 @@
+criterion,g_oh,g_sup,g_thin,q_LoF,q_KH,q_VED
+g_oh,1,2,2,1,2,4
+g_sup,,1,1,1/2,1/2,2
+g_thin,,,1,1/2,1/2,2
+q_LoF,,,,1,2,4
+q_KH,,,,,1,3
+q_VED,,,,,,1
