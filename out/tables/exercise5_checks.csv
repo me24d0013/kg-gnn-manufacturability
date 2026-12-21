@@ -1,0 +1,70 @@
+check,quantity,value
+1,UMI alone: nested (training folds only) mean test rho,0.7595767127752542
+1,UMI alone: nested (training folds only) mean test RMSE,0.17605481485664715
+1,UMI alone: LEAKED (all data incl. test) mean test rho,0.7612327768219882
+1,UMI alone: LEAKED (all data incl. test) mean test RMSE,0.18457951402134998
+1,UMI alone: leaked - nested rho (mean over folds),0.0016560640467338627
+1,UMI alone: leaked - nested RMSE (mean over folds),0.008524699164702826
+1,UMI alone: folds where leaked rho > nested rho,3.0
+1,"GNN with UMI (GCN, 2 layers, mean): nested (training folds only) mean test rho",0.811080516034037
+1,"GNN with UMI (GCN, 2 layers, mean): nested (training folds only) mean test RMSE",0.1234007974003662
+1,"GNN with UMI (GCN, 2 layers, mean): LEAKED (all data incl. test) mean test rho",0.8154263274258879
+1,"GNN with UMI (GCN, 2 layers, mean): LEAKED (all data incl. test) mean test RMSE",0.12134185716076588
+1,"GNN with UMI (GCN, 2 layers, mean): leaked - nested rho (mean over folds)",0.004345811391850862
+1,"GNN with UMI (GCN, 2 layers, mean): leaked - nested RMSE (mean over folds)",-0.0020589402396003183
+1,"GNN with UMI (GCN, 2 layers, mean): folds where leaked rho > nested rho",3.0
+2,"test graph diameter (hops), median",3.0
+2,"test graph diameter (hops), max",4.0
+2,share of graphs with diameter <= 2,0.25666666666666665
+2,share of graphs with diameter <= 6,1.0
+2,GCN 2 layers: mean test rho,0.7086614536906369
+2,GCN 2 layers: mean test RMSE,0.16983451301647498
+2,"GCN 2 layers: node cosine similarity, trained",0.8582081627845766
+2,"GCN 2 layers: node cosine similarity, random init",0.9033413402239482
+2,GCN 6 layers: mean test rho,0.7104174321818905
+2,GCN 6 layers: mean test RMSE,0.16799407587808954
+2,"GCN 6 layers: node cosine similarity, trained",0.9576987592379252
+2,"GCN 6 layers: node cosine similarity, random init",0.9832452309131623
+2,GCN: rho(6 layers) - rho(2 layers),0.001755978491253396
+2,GCN: RMSE(6 layers) - RMSE(2 layers),-0.0018404371383854313
+2,GCN: folds where 6 layers has lower rho,2.0
+2,GAT 2 layers: mean test rho,0.8812340938052096
+2,GAT 2 layers: mean test RMSE,0.10172648944860394
+2,"GAT 2 layers: node cosine similarity, trained",0.9020780217647554
+2,"GAT 2 layers: node cosine similarity, random init",0.8825180172920227
+2,GAT 6 layers: mean test rho,0.8564398578199466
+2,GAT 6 layers: mean test RMSE,0.1131490752357481
+2,"GAT 6 layers: node cosine similarity, trained",0.9693083234628042
+2,"GAT 6 layers: node cosine similarity, random init",0.9813771055142084
+2,GAT: rho(6 layers) - rho(2 layers),-0.02479423598526289
+2,GAT: RMSE(6 layers) - RMSE(2 layers),0.011422585787144165
+2,GAT: folds where 6 layers has lower rho,5.0
+2,R-GCN 2 layers: mean test rho,0.8838015593394347
+2,R-GCN 2 layers: mean test RMSE,0.1029655017206154
+2,"R-GCN 2 layers: node cosine similarity, trained",0.7056650833288829
+2,"R-GCN 2 layers: node cosine similarity, random init",0.6892610760529836
+2,R-GCN 6 layers: mean test rho,0.8356319684998248
+2,R-GCN 6 layers: mean test RMSE,0.12310694156674382
+2,"R-GCN 6 layers: node cosine similarity, trained",0.7784393324454626
+2,"R-GCN 6 layers: node cosine similarity, random init",0.7788376230001449
+2,R-GCN: rho(6 layers) - rho(2 layers),-0.04816959083960985
+2,R-GCN: RMSE(6 layers) - RMSE(2 layers),0.020141439846128418
+2,R-GCN: folds where 6 layers has lower rho,5.0
+3,saved seed (train_gnn_results.csv),20261221.0
+3,fold rerun,0.0
+3,GNN without UMI GAT 2/mean: saved test rho,0.892899317942768
+3,GNN without UMI GAT 2/mean: rerun test rho,0.892899317942768
+3,GNN without UMI GAT 2/mean: |rerun - saved| rho,0.0
+3,GNN without UMI GAT 2/mean: rerun 1 == rerun 2 bitwise (rho),1.0
+3,GNN without UMI GAT 2/mean: saved test rmse,0.08771290282448296
+3,GNN without UMI GAT 2/mean: rerun test rmse,0.08771290282448296
+3,GNN without UMI GAT 2/mean: |rerun - saved| rmse,0.0
+3,GNN without UMI GAT 2/mean: rerun 1 == rerun 2 bitwise (rmse),1.0
+3,UMI alone: saved test rho,0.7152363884600837
+3,UMI alone: rerun test rho,0.7152363884600837
+3,UMI alone: |rerun - saved| rho,0.0
+3,UMI alone: rerun 1 == rerun 2 bitwise (rho),1.0
+3,UMI alone: saved test rmse,0.16961614024755778
+3,UMI alone: rerun test rmse,0.16961614024755778
+3,UMI alone: |rerun - saved| rmse,0.0
+3,UMI alone: rerun 1 == rerun 2 bitwise (rmse),1.0
