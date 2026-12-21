@@ -1,0 +1,64 @@
+section,quantity,value
+model,config,GNN without UMI
+model,encoder,GAT
+model,layers/readout per fold,4/sum;4/mean;3/sum;4/mean;4/mean
+model,"saved selected mean test rho (train_gnn, 180 training parts)",0.8850378305625878
+1,nominal coverage,0.9
+1,fold 0: q (half-width),0.188363778591156
+1,fold 0: test coverage,0.8833333333333333
+1,fold 0: ensemble test rho,0.8340488198751538
+1,fold 0: ensemble test RMSE,0.11928027488584231
+1,fold 1: q (half-width),0.19410893917083738
+1,fold 1: test coverage,0.8833333333333333
+1,fold 1: ensemble test rho,0.8505612995239846
+1,fold 1: ensemble test RMSE,0.1171935706300492
+1,fold 2: q (half-width),0.19965993165969853
+1,fold 2: test coverage,0.95
+1,fold 2: ensemble test rho,0.8811736757404389
+1,fold 2: ensemble test RMSE,0.1062933955636048
+1,fold 3: q (half-width),0.2036223769187927
+1,fold 3: test coverage,0.8833333333333333
+1,fold 3: ensemble test rho,0.8609613781606001
+1,fold 3: ensemble test RMSE,0.11708206925643601
+1,fold 4: q (half-width),0.14631955623626713
+1,fold 4: test coverage,0.7833333333333333
+1,fold 4: ensemble test rho,0.849831200848905
+1,fold 4: ensemble test RMSE,0.11628332485295158
+1,pooled test coverage,0.8766666666666667
+1,mean interval width 2q,0.37282983303070066
+1,ensemble mean test rho (over folds),0.8553152748298164
+1,ensemble mean test RMSE (over folds),0.11522652703777678
+1,mean single-member test RMSE,0.11994198256109431
+1,mean ensemble SD (test),0.028530830582430475
+1,within-fold test pairs,8850
+1,pairs not reliably distinguishable (intervals overlap),6347
+1,share not reliably distinguishable,0.7171751412429379
+1,separated pairs: interval order matches true order,0.9973417920317036
+1,overlapping pairs: point-prediction order matches true order,0.7637612267607106
+2,explained parts,20
+2/3,GNNExplainer top-k: mean IoU with known-bad faces,0.24263784461152885
+2/3,GNNExplainer top-k: mean Fid+,0.15575448721647261
+2/3,GNNExplainer top-k: mean Fid-,0.3152351789176464
+2/3,GNNExplainer top-k: mean faces flagged,3.1
+2/3,GNNExplainer mask>=0.5: mean IoU with known-bad faces,0.0
+2/3,GNNExplainer mask>=0.5: mean Fid+,
+2/3,GNNExplainer mask>=0.5: mean Fid-,
+2/3,GNNExplainer mask>=0.5: mean faces flagged,0.0
+2/3,rule checker: mean IoU with known-bad faces,0.76
+2/3,rule checker: mean Fid+,0.3714453844647658
+2/3,rule checker: mean Fid-,0.16129443559207415
+2/3,rule checker: mean faces flagged,1.7
+2/3,random k: mean IoU with known-bad faces,0.13771948252985405
+2/3,random k: mean Fid+,0.1118063309043646
+2/3,random k: mean Fid-,0.2311181422579102
+2/3,random k: mean faces flagged,3.1
+2/3,"GNNExplainer top-k: mean IoU, ledge",0.5
+2/3,"rule checker: mean IoU, ledge",1.0
+2/3,"GNNExplainer top-k: mean IoU, thin_wall",0.42152255639097747
+2/3,"rule checker: mean IoU, thin_wall",0.30000000000000004
+2/3,"GNNExplainer top-k: mean IoU, hole",0.0
+2/3,"rule checker: mean IoU, hole",1.0
+2/3,"GNNExplainer top-k: mean IoU, channel",0.29166666666666663
+2/3,"rule checker: mean IoU, channel",0.75
+2/3,"GNNExplainer top-k: mean IoU, fillet",0.0
+2/3,"rule checker: mean IoU, fillet",0.75

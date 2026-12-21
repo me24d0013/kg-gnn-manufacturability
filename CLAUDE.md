@@ -11,6 +11,19 @@ Early-stage doctoral research codebase (DfAM Lab, Mechanical Engineering). Flat 
 
 - `part_graphs.py`: the O3 part graphs (§5.2.1). It builds 300 CadQuery parts in 50 design families × 6 variants, covering the ledge, thin_wall, hole, channel and fillet types. For each part it makes a face adjacency graph, computes the Exercise 1 metrics (kept in `data.metrics`, not in `x`) and a hidden outcome drawn from the parameters only. Running `python src/part_graphs.py --workers 14` takes about 5 min. It writes `out/data/part_graphs/` (the PyG `.pt` file, `meta.json` and STEP files) and `out/tables/part_graphs_params.csv`.
 - `train_gnn.py`: O3 graph-level GNN regressors of the outcome score (§5.3–5.5). It trains GCN, GAT and R-GCN encoders (the R-GCN uses edge convexity as relation types) with 2–4 layers and mean or sum readout, in 5-fold design-family-wise CV. Layers and readout are picked on an inner family-wise validation split. It compares GNN without UMI, GNN with UMI and UMI alone, with the UMI calibrated nested inside the training folds. `--rank-weight` adds the eq. 5.7 pairwise loss. `python src/train_gnn.py --workers 5` takes about 18 min. It writes `out/tables/train_gnn_results.csv` and `out/fig/train_gnn_results.png`. `check_exercise5.py` (about 10 min) runs the leakage, depth and reproducibility checks and writes `out/tables/exercise5_checks.csv`.
+- `explain_uq.py`: uncertainty and explanations for the best GNN of `train_gnn_results.csv` (§5.8, §5.10, §6.4), on the same outer folds.
+  - Each outer training fold is split family-wise into training (20 families), early stopping and conformal calibration (10 families each).
+  - A deep ensemble of 5 models gives split conformal 90 % intervals (eq. 5.8, score |y − ŷ|). Test parts in the same fold whose intervals overlap are marked as not reliably distinguishable.
+  - GNNExplainer runs on 20 test parts. Its top-k faces are scored with Fid± (eq. 5.10, induced subgraphs) and with IoU against the known-bad faces from the hidden-truth terms.
+  - The baselines are a rule checker (overhang flag, inward-ray thickness < t_min, enclosed-cavity faces) and random faces.
+  - Run `python src/explain_uq.py --workers 5` (about 6 min). It writes `out/tables/explain_uq_{intervals,pairs,explanations,summary}.csv` and `out/fig/explain_uq_{intervals,explanations}.png`. The model fitting of one fold is `explain_uq.fit_fold`.
+  - `check_exercise6.py` (about 1 min) covers the check items and the stretch:
+    - conformal coverage against the target, with the sampling spread that split conformal has under exchangeability
+    - the thin-wall case F011_V4: retrains its fold, reproduces the saved prediction and mask, compares faces, and plots `out/fig/explain_uq_thin_wall_case.png`
+    - the text on Fid± and attention
+    - the ontology redesign (IncreaseWallThickness to 1.2 × the largest t_min): regenerates the CAD and re-predicts.
+
+    It writes `out/tables/exercise6_checks.csv`.
 
 The project's specification lives in `docs/DfAM_KG_Study_Guide.pdf`: *Knowledge Graph-Based Manufacturability Assessment for Early-Stage Design Decision Support in Laser Powder Bed Fusion (LPBF)*. Treat it as the source of truth for terminology and method. Its research objectives map naturally onto code modules:
 

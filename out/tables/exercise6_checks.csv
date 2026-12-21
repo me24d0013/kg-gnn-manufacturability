@@ -1,0 +1,105 @@
+check,quantity,value
+1,target coverage 1 - alpha,0.9
+1,fold 0: coverage,0.8833333333333333
+1,fold 0: (coverage - expected) / sd,-0.34083592725771383
+1,fold 0: q from calibration,0.188363778591156
+1,fold 0: 90 % quantile of test |y - y_hat|,0.194908390045166
+1,fold 1: coverage,0.8833333333333333
+1,fold 1: (coverage - expected) / sd,-0.34083592725771383
+1,fold 1: q from calibration,0.19410893917083738
+1,fold 1: 90 % quantile of test |y - y_hat|,0.21715452730655674
+1,fold 2: coverage,0.95
+1,fold 2: (coverage - expected) / sd,0.9004173003673909
+1,fold 2: q from calibration,0.19965993165969853
+1,fold 2: 90 % quantile of test |y - y_hat|,0.1699623572826386
+1,fold 3: coverage,0.8833333333333333
+1,fold 3: (coverage - expected) / sd,-0.34083592725771383
+1,fold 3: q from calibration,0.2036223769187927
+1,fold 3: 90 % quantile of test |y - y_hat|,0.21092819452285771
+1,fold 4: coverage,0.7833333333333333
+1,fold 4: (coverage - expected) / sd,-2.202715768695371
+1,fold 4: q from calibration,0.14631955623626713
+1,fold 4: 90 % quantile of test |y - y_hat|,0.19371631622314453
+1,calibration parts per fold,60.0
+1,expected coverage under exchangeability k/(n_cal+1),0.9016393442622951
+1,sd of one fold's coverage under exchangeability,0.053709158762245704
+1,pooled empirical coverage,0.8766666666666667
+1,pooled test parts,300.0
+1,gap: pooled coverage - target,-0.023333333333333317
+1,sd of pooled coverage under exchangeability,0.024019466001341975
+1,gap in sd units (z),-1.039684961948494
+1,one-sided p-value of a shortfall this large,0.14924314471554945
+1,"coverage, channel",0.8666666666666667
+1,"coverage, fillet",0.95
+1,"coverage, hole",0.9333333333333333
+1,"coverage, ledge",0.8333333333333334
+1,"coverage, thin_wall",0.8
+1,explanation,"Pooled coverage 0.877 is 0.023 below the 90% target, 1.0 sd of the spread split conformal has with 60 calibration parts per fold and 300 test parts (p = 0.15), so it is consistent with sampling noise. Most of it comes from fold 4 (coverage 0.783), whose q = 0.146 came from calibration families with smaller residuals than its test families (90 % test residual quantile 0.194). The guarantee is marginal and assumes exchangeable parts, but the parts come in design families, so a fold's calibration and test families can differ more than random parts would."
+3,Fid+ and Fid-,"Fid+ = |f(G) - f(G minus S)| is how much the predicted score moves when the flagged faces S are deleted (high Fid+: S is necessary for the prediction), and Fid- = |f(G) - f(G_S)| is how much it moves when only S is kept (low Fid-: S is sufficient), so a faithful explanation has high Fid+ and low Fid-."
+3,attention is not explanation,"A high GAT attention weight (eq. 5.3) only says that one face's message gets a large share of one neighbourhood's softmax average in one layer and head; it ignores the size of the message itself, the other heads, the later layers and the readout, so it is not proof that the face drives the output - only an intervention such as the deletions behind Fid+/Fid- tests that (§5.3.2)."
+2,test fold,1.0
+2,retrained q,0.19410893917083738
+2,|retrained - saved| prediction,4.172325135387567e-08
+2,|retrained - saved| q,0.0
+2,max |recomputed - saved| mask,0.0004578071832656849
+2,part,F011_V4
+2,wall thickness t (mm),0.23916363538975655
+2,wall height h (mm),13.321710957778006
+2,active risk terms,thin;slender
+2,faces,11.0
+2,known-bad faces (the wall),6;7;8;9;10
+2,wall side faces (the two faces t apart),6;8
+2,GNNExplainer top-k: flagged faces,1;2;5;9;10
+2,GNNExplainer top-k: IoU with wall faces,0.25
+2,GNNExplainer top-k: wall faces flagged,2.0
+2,GNNExplainer top-k: wall side faces flagged,0.0
+2,GNNExplainer top-k: Fid+,0.13758286833763123
+2,GNNExplainer top-k: Fid-,0.5906478464603424
+2,rule checker: flagged faces,6;8
+2,rule checker: IoU with wall faces,0.4
+2,rule checker: wall faces flagged,2.0
+2,rule checker: wall side faces flagged,2.0
+2,rule checker: Fid+,0.37577351927757263
+2,rule checker: Fid-,0.14939281344413757
+2,GNNExplainer: mean mask on wall faces,0.14532807171344758
+2,GNNExplainer: mean mask on block faces,0.1500792329510053
+2,GNNExplainer: mask rank of the wall sides (1 = top),11;9
+2,GNNExplainer: max mask,0.16245625913143158
+2,verdict,"Rule checker: both wall side faces flagged as thin (IoU 0.40 with the 5 wall faces). GNNExplainer top-5: 2 of 5 wall faces, but neither of the wall sides (IoU 0.25); wall mean mask 0.145 vs block 0.150 (mask range 0.134-0.162), so the thin wall is not highlighted by GNNExplainer."
+2,face 0 (block side -x),bad=0 mask=0.136 rank=10 thin_share=0.00 rule_thin=0 rule_overhang=0
+2,face 1 (block side -y),bad=0 mask=0.153 rank=4 thin_share=0.00 rule_thin=0 rule_overhang=0
+2,face 2 (block top),bad=0 mask=0.162 rank=1 thin_share=0.00 rule_thin=0 rule_overhang=0
+2,face 3 (block side +y),bad=0 mask=0.148 rank=6 thin_share=0.00 rule_thin=0 rule_overhang=0
+2,face 4 (block bottom),bad=0 mask=0.144 rank=8 thin_share=0.00 rule_thin=0 rule_overhang=0
+2,face 5 (block side +x),bad=0 mask=0.156 rank=2 thin_share=0.00 rule_thin=0 rule_overhang=0
+2,face 6 (wall side -x),bad=1 mask=0.134 rank=11 thin_share=1.00 rule_thin=1 rule_overhang=0
+2,face 7 (wall end -y),bad=1 mask=0.146 rank=7 thin_share=0.00 rule_thin=0 rule_overhang=0
+2,face 8 (wall side +x),bad=1 mask=0.140 rank=9 thin_share=1.00 rule_thin=1 rule_overhang=0
+2,face 9 (wall end +y),bad=1 mask=0.155 rank=3 thin_share=0.00 rule_thin=0 rule_overhang=0
+2,face 10 (wall top),bad=1 mask=0.152 rank=5 thin_share=0.00 rule_thin=0 rule_overhang=0
+4,"redesign action (ontology, Warpage -> mitigatedBy)",IncreaseWallThickness
+4,design rule,DR_MinWall: t >= hasMinWallThickness
+4,"t_min used (strictest material, mm)",0.5
+4,wall thickness before (mm),0.23916363538975655
+4,wall thickness after (mm),0.6
+4,active risk terms before,thin;slender
+4,active risk terms after,none
+4,faces before / after,11 / 11
+4,g_thin before,0.04534764215350151
+4,g_thin after,0.001822161953896284
+4,rule checker thin faces before,2.0
+4,rule checker thin faces after,0.0
+4,observed outcome before (noisy),0.20835354924201965
+4,observed outcome before inside its interval,0.0
+4,hidden noise-free outcome exp(-z) before,0.20970163509294656
+4,hidden noise-free outcome exp(-z) after,0.6409270930807798
+4,ensemble prediction before,0.45763354301452636
+4,ensemble prediction after,0.7088220119476318
+4,ensemble SD before,0.025841568259881424
+4,ensemble SD after,0.033479723170645244
+4,conformal interval before,"[0.264, 0.652]"
+4,conformal interval after,"[0.515, 0.903]"
+4,change in prediction,0.2511884689331055
+4,intervals disjoint (reliably better),0.0
+4,true noise-free outcome after inside interval,1.0
+4,summary,"IncreaseWallThickness (t 0.24 -> 0.60 mm) raises the predicted score from 0.458 to 0.709 (hidden truth 0.210 -> 0.641) and moves the 90 % interval from [0.264, 0.652] to [0.515, 0.903]. The width stays 2q = 0.388 because the absolute conformal score gives every part the same width; the intervals still overlap, so the two designs are not reliably distinguishable. The model also under-rates the redesign's gain: its observed outcome 0.208 lies below the original interval."
