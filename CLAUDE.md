@@ -9,6 +9,8 @@ Early-stage doctoral research codebase (DfAM Lab, Mechanical Engineering). Flat 
 - `umi.py`: the O1 UMI pipeline on synthetic data (§3.5–3.9). It covers min-max normalisation, CRITIC and AHP weights (the editable matrix is `config/ahp_pairwise.csv`), weighted sum and weighted geometric aggregation, eq. 1.2 calibration nested in k-fold CV, and Sobol indices.
 - `ontology.py`, `check_exercise3.py`: the O2 mini ontology (ch. 4) built with owlready2. It has 8 core classes, 3 materials, 5 features, 5 defects and 5 design rules with `source`/`confidence` annotations (the sources are illustrative placeholders). It adds 2 SWRL rules (critical overhang → Dross, thin wall → Warpage) and 10 parts with negative controls. Pellet runs the consistency check and the SWRL rules, the result is saved to `out/ontology/lpbf_mini.owl`, and the CQs are answered with rdflib SPARQL into `out/tables/exercise3_cq*.csv`.
 
+- `part_graphs.py`: the O3 part graphs (§5.2.1). It builds 300 CadQuery parts in 50 design families × 6 variants, covering the ledge, thin_wall, hole, channel and fillet types. For each part it makes a face adjacency graph, computes the Exercise 1 metrics (kept in `data.metrics`, not in `x`) and a hidden outcome drawn from the parameters only. Running `python src/part_graphs.py --workers 14` takes about 5 min. It writes `out/data/part_graphs/` (the PyG `.pt` file, `meta.json` and STEP files) and `out/tables/part_graphs_params.csv`.
+
 The project's specification lives in `docs/DfAM_KG_Study_Guide.pdf`: *Knowledge Graph-Based Manufacturability Assessment for Early-Stage Design Decision Support in Laser Powder Bed Fusion (LPBF)*. Treat it as the source of truth for terminology and method. Its research objectives map naturally onto code modules:
 
 - **O1: Manufacturability index.** Geometry metrics (overhang area fraction, support volume ratio, thin-feature fraction, enclosed-cavity indicator, cross-section variation / heat accumulation, shape complexity) and process metrics are normalised, weighted with MCDM (AHP, entropy/CRITIC, or data-driven calibration), aggregated, calibrated with uncertainty, and checked with global sensitivity analysis.
@@ -40,7 +42,7 @@ The project's specification lives in `docs/DfAM_KG_Study_Guide.pdf`: *Knowledge 
 - Installed stack, matching the objectives:
   - CAD/geometry: `cadquery` (OCP/OpenCascade B-rep), `trimesh`, `ezdxf`, `vtk`/`trame`
   - KG/ontology: `rdflib`, `owlready2`, `networkx`
-  - Learning: `torch`, `torch_geometric`, `scikit-learn`
+  - Learning: `torch`, `torch_geometric`, `scikit-learn`. torch 2.16 removed `torch.jit.script`, and torch_geometric 2.8.1 still calls it at import time. Always import PyG through `src/pyg_compat.py`, which installs a pass-through.
   - Index/sensitivity: `SALib`, `scipy`, `nlopt`, `casadi`, `numba`, `pandas`
   - Reasoner: owlready2's Pellet needs Java >= 25 (HermiT lacks SWRL built-ins; owlready2 0.51 bundles Jena jars built for Java 25, so Java 21 fails with UnsupportedClassVersionError). Install it with `winget install --id EclipseAdoptium.Temurin.25.JRE -e --accept-source-agreements --accept-package-agreements`. `ontology.find_java()` locates it, and the reasoner tests skip without it.
   - Tests: `pytest` (run all with `.venv/Scripts/python.exe -m pytest`; run one with `... -m pytest path/to/test_file.py::test_name`)

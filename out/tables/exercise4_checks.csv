@@ -1,0 +1,22 @@
+check,quantity,value
+1,block nodes (faces),6.0
+1,block directed edges in PyG,24.0
+1,block undirected edges (shared B-rep edges),12.0
+1,edge_index is undirected,1.0
+1,min node degree,4.0
+1,max node degree,4.0
+2,"min dihedral angle, deg",90.0
+2,"max dihedral angle, deg",90.0
+2,convex edges (directed),24.0
+2,concave edges (directed),0.0
+2,smooth edges (directed),0.0
+3a,feature names that name an outcome,0.0
+3a,graph attributes,edge_attr edge_index family_id feature_type metrics part_id pos seed x y y_fail
+3a,z_true or noise stored on the graphs,0.0
+3a,max |data.y - params-table y|,2.9562141734551517e-08
+3b,min over 36 input columns of max|col - y|,0.7037767767906189
+3b,closest column to y,edge_attr.convex.mean
+3b,min over 36 input columns of max|col - z_true|,0.907691345201202
+3b,closest column to z_true,x.is_plane.mean
+3c,"max |rebuilt - stored| of x, edge_attr, metrics (5 parts)",0.0
+3c,parts whose y changes when the noise is redrawn,300.0
