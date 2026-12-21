@@ -1,0 +1,18 @@
+kind,subject,predicate,object
+class membership,P1_F1,rdf:type,CriticalOverhang
+class membership,P3_F1,rdf:type,CriticalOverhang
+class membership,P8_F1,rdf:type,CriticalOverhang
+property value,P1,violates,DR_OverhangAngle
+property value,P1_F1,associatedDefect,Dross
+property value,P3,violates,DR_MinWall
+property value,P3,violates,DR_OverhangAngle
+property value,P3_F1,associatedDefect,Dross
+property value,P3_F2,associatedDefect,Warpage
+property value,P4,violates,DR_MinWall
+property value,P4_F2,associatedDefect,Warpage
+property value,P5,violates,DR_MinWall
+property value,P5_F1,associatedDefect,Warpage
+property value,P6,violates,DR_MinWall
+property value,P6_F1,associatedDefect,Warpage
+property value,P8,violates,DR_OverhangAngle
+property value,P8_F1,associatedDefect,Dross

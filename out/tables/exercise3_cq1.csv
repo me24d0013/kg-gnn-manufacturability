@@ -1,0 +1,12 @@
+part,rule,source,confidence
+P1,DR_OverhangAngle,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.9
+P10,DR_MinHole,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.7
+P3,DR_CavityEscape,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.8
+P3,DR_MinWall,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.85
+P3,DR_OverhangAngle,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.9
+P4,DR_MinWall,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.85
+P5,DR_CornerFillet,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.6
+P5,DR_MinWall,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.85
+P6,DR_MinHole,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.7
+P6,DR_MinWall,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.85
+P8,DR_OverhangAngle,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.9

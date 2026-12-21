@@ -1,0 +1,6 @@
+rule,feature,source,confidence
+DR_CavityEscape,EnclosedCavity,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.8
+DR_CornerFillet,SharpCorner,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.6
+DR_MinHole,SmallHole,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.7
+DR_MinWall,ThinWall,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.85
+DR_OverhangAngle,Overhang,ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference,0.9

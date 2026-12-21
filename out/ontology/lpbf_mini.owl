@@ -1,0 +1,847 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/lpbf-mini"
+         xmlns="http://example.org/lpbf-mini#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://example.org/lpbf-mini">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic, hand-specified ABox (no random generator, so no seed). Design-rule sources are illustrative placeholders and confidences are synthetic.</rdfs:comment>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#hasFace">
+  <rdfs:domain rdf:resource="#Part"/>
+  <rdfs:range rdf:resource="#Face"/>
+  <owl:inverseOf rdf:resource="#partOf"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#partOf">
+  <rdfs:domain rdf:resource="#Face"/>
+  <rdfs:range rdf:resource="#Part"/>
+  <owl:inverseOf rdf:resource="#hasFace"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#instanceOfFeature">
+  <rdfs:domain rdf:resource="#Face"/>
+  <rdfs:range rdf:resource="#Feature"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#madeOf">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Part"/>
+  <rdfs:range rdf:resource="#Material"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#builtWith">
+  <rdfs:domain rdf:resource="#Part"/>
+  <rdfs:range rdf:resource="#ProcessParameterSet"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#associatedDefect">
+  <rdfs:range rdf:resource="#Defect"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Face, part or feature is at risk of / showed the defect.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#violates">
+  <rdfs:range rdf:resource="#DesignRule"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#mitigatedBy">
+  <rdfs:domain rdf:resource="#Defect"/>
+  <rdfs:range rdf:resource="#RedesignAction"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#appliesToFeature">
+  <rdfs:domain rdf:resource="#DesignRule"/>
+  <rdfs:range rdf:resource="#Feature"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasOverhangAngle">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Face"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">deg, angle between the face and the build plate (b = +z)</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasLocalThickness">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Face"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mm</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isSupported">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Face"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Explicit Boolean because SWRL has no negation as failure (§4.2)</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasCriticalAngle">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Material"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">deg</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasMinWallThickness">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Material"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mm</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasLaserPower">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ProcessParameterSet"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">W</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasScanSpeed">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ProcessParameterSet"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mm/s</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasHatchSpacing">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ProcessParameterSet"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mm</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasLayerThickness">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ProcessParameterSet"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mm</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasVED">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ProcessParameterSet"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J/mm^3, P / (v h t)</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasThresholdValue">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DesignRule"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:AnnotationProperty rdf:about="#source"/>
+
+<owl:AnnotationProperty rdf:about="#confidence"/>
+
+<owl:Class rdf:about="#Part">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Face">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Feature">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Material">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ProcessParameterSet">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Defect">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DesignRule">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RedesignAction">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CriticalOverhang">
+  <rdfs:subClassOf rdf:resource="#Face"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Overhang face below the material's critical angle and not supported (study guide §4.2); inferred by SWRL_CriticalOverhangDross.</rdfs:comment>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Ti6Al4V">
+  <rdf:type rdf:resource="#Material"/>
+  <hasCriticalAngle rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">45.0</hasCriticalAngle>
+  <hasMinWallThickness rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.4</hasMinWallThickness>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AlSi10Mg">
+  <rdf:type rdf:resource="#Material"/>
+  <hasCriticalAngle rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">45.0</hasCriticalAngle>
+  <hasMinWallThickness rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</hasMinWallThickness>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IN718">
+  <rdf:type rdf:resource="#Material"/>
+  <hasCriticalAngle rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">45.0</hasCriticalAngle>
+  <hasMinWallThickness rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.4</hasMinWallThickness>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PPS_Ti6Al4V">
+  <rdf:type rdf:resource="#ProcessParameterSet"/>
+  <hasLaserPower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">280.0</hasLaserPower>
+  <hasScanSpeed rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1200.0</hasScanSpeed>
+  <hasHatchSpacing rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.14</hasHatchSpacing>
+  <hasLayerThickness rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.03</hasLayerThickness>
+  <hasVED rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">55.556</hasVED>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PPS_AlSi10Mg">
+  <rdf:type rdf:resource="#ProcessParameterSet"/>
+  <hasLaserPower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">370.0</hasLaserPower>
+  <hasScanSpeed rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1300.0</hasScanSpeed>
+  <hasHatchSpacing rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.19</hasHatchSpacing>
+  <hasLayerThickness rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.03</hasLayerThickness>
+  <hasVED rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">49.933</hasVED>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PPS_IN718">
+  <rdf:type rdf:resource="#ProcessParameterSet"/>
+  <hasLaserPower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">285.0</hasLaserPower>
+  <hasScanSpeed rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">960.0</hasScanSpeed>
+  <hasHatchSpacing rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.11</hasHatchSpacing>
+  <hasLayerThickness rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.04</hasLayerThickness>
+  <hasVED rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">67.472</hasVED>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ThinWall">
+  <rdf:type rdf:resource="#Feature"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Overhang">
+  <rdf:type rdf:resource="#Feature"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EnclosedCavity">
+  <rdf:type rdf:resource="#Feature"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SmallHole">
+  <rdf:type rdf:resource="#Feature"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SharpCorner">
+  <rdf:type rdf:resource="#Feature"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ReorientOrAddSupport">
+  <rdf:type rdf:resource="#RedesignAction"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IncreaseWallThickness">
+  <rdf:type rdf:resource="#RedesignAction"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AddPowderEscapeHoles">
+  <rdf:type rdf:resource="#RedesignAction"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EnlargeOrTeardropHole">
+  <rdf:type rdf:resource="#RedesignAction"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AddFillet">
+  <rdf:type rdf:resource="#RedesignAction"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dross">
+  <rdf:type rdf:resource="#Defect"/>
+  <mitigatedBy rdf:resource="#ReorientOrAddSupport"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Warpage">
+  <rdf:type rdf:resource="#Defect"/>
+  <mitigatedBy rdf:resource="#IncreaseWallThickness"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TrappedPowder">
+  <rdf:type rdf:resource="#Defect"/>
+  <mitigatedBy rdf:resource="#AddPowderEscapeHoles"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HoleClosure">
+  <rdf:type rdf:resource="#Defect"/>
+  <mitigatedBy rdf:resource="#EnlargeOrTeardropHole"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cracking">
+  <rdf:type rdf:resource="#Defect"/>
+  <mitigatedBy rdf:resource="#AddFillet"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DR_OverhangAngle">
+  <rdf:type rdf:resource="#DesignRule"/>
+  <appliesToFeature rdf:resource="#Overhang"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Unsupported down-facing surfaces need overhang angle &gt;= hasCriticalAngle of the material (deg from the build plate, b = +z)</rdfs:comment>
+  <hasThresholdValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">45.0</hasThresholdValue>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference</source>
+  <confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</confidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DR_MinWall">
+  <rdf:type rdf:resource="#DesignRule"/>
+  <appliesToFeature rdf:resource="#ThinWall"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wall thickness &gt;= hasMinWallThickness of the material (mm)</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference</source>
+  <confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.85</confidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DR_CavityEscape">
+  <rdf:type rdf:resource="#DesignRule"/>
+  <appliesToFeature rdf:resource="#EnclosedCavity"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Enclosed cavities need &gt;= 2 powder escape holes</rdfs:comment>
+  <hasThresholdValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</hasThresholdValue>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference</source>
+  <confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.8</confidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DR_MinHole">
+  <rdf:type rdf:resource="#DesignRule"/>
+  <appliesToFeature rdf:resource="#SmallHole"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Horizontal hole diameter &gt;= 1.0 mm</rdfs:comment>
+  <hasThresholdValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</hasThresholdValue>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference</source>
+  <confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.7</confidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DR_CornerFillet">
+  <rdf:type rdf:resource="#DesignRule"/>
+  <appliesToFeature rdf:resource="#SharpCorner"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Internal corners need a fillet radius &gt;= 0.5 mm</rdfs:comment>
+  <hasThresholdValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</hasThresholdValue>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ILLUSTRATIVE PLACEHOLDER - no verified source; replace with a checked reference</source>
+  <confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.6</confidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SWRL_CriticalOverhangDross">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Face"/>
+          <swrl:argument1 rdf:resource="urn:swrl#f"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#hasFace"/>
+              <swrl:argument1 rdf:resource="urn:swrl#p"/>
+              <swrl:argument2 rdf:resource="urn:swrl#f"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#madeOf"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#p"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#m"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#instanceOfFeature"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#f"/>
+                      <swrl:argument2 rdf:resource="#Overhang"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:DatavaluedPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#hasOverhangAngle"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#f"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#a"/>
+                        </swrl:DatavaluedPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:DatavaluedPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#hasCriticalAngle"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#m"/>
+                              <swrl:argument2 rdf:resource="urn:swrl#c"/>
+                            </swrl:DatavaluedPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:BuiltinAtom>
+                                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                                  <swrl:arguments>
+                                    <rdf:Description>
+                                      <rdf:first rdf:resource="urn:swrl#a"/>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="urn:swrl#c"/>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </rdf:rest>
+                                    </rdf:Description>
+                                  </swrl:arguments>
+                                </swrl:BuiltinAtom>
+                              </rdf:first>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first>
+                                    <swrl:DatavaluedPropertyAtom>
+                                      <swrl:propertyPredicate rdf:resource="#isSupported"/>
+                                      <swrl:argument1 rdf:resource="urn:swrl#f"/>
+                                      <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</swrl:argument2>
+                                    </swrl:DatavaluedPropertyAtom>
+                                  </rdf:first>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#CriticalOverhang"/>
+          <swrl:argument1 rdf:resource="urn:swrl#f"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#associatedDefect"/>
+              <swrl:argument1 rdf:resource="urn:swrl#f"/>
+              <swrl:argument2 rdf:resource="#Dross"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#violates"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#p"/>
+                  <swrl:argument2 rdf:resource="#DR_OverhangAngle"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SWRL_ThinWallWarpage">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Face"/>
+          <swrl:argument1 rdf:resource="urn:swrl#f"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#hasFace"/>
+              <swrl:argument1 rdf:resource="urn:swrl#p"/>
+              <swrl:argument2 rdf:resource="urn:swrl#f"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#madeOf"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#p"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#m"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#instanceOfFeature"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#f"/>
+                      <swrl:argument2 rdf:resource="#ThinWall"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:DatavaluedPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#hasLocalThickness"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#f"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#t"/>
+                        </swrl:DatavaluedPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:DatavaluedPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#hasMinWallThickness"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#m"/>
+                              <swrl:argument2 rdf:resource="urn:swrl#tmin"/>
+                            </swrl:DatavaluedPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:BuiltinAtom>
+                                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                                  <swrl:arguments>
+                                    <rdf:Description>
+                                      <rdf:first rdf:resource="urn:swrl#t"/>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="urn:swrl#tmin"/>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </rdf:rest>
+                                    </rdf:Description>
+                                  </swrl:arguments>
+                                </swrl:BuiltinAtom>
+                              </rdf:first>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#associatedDefect"/>
+          <swrl:argument1 rdf:resource="urn:swrl#f"/>
+          <swrl:argument2 rdf:resource="#Warpage"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#violates"/>
+              <swrl:argument1 rdf:resource="urn:swrl#p"/>
+              <swrl:argument2 rdf:resource="#DR_MinWall"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P1">
+  <rdf:type rdf:resource="#Part"/>
+  <madeOf rdf:resource="#Ti6Al4V"/>
+  <builtWith rdf:resource="#PPS_Ti6Al4V"/>
+  <hasFace rdf:resource="#P1_F1"/>
+  <violates rdf:resource="#DR_OverhangAngle"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P1_F1">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#Overhang"/>
+  <rdf:type rdf:resource="#CriticalOverhang"/>
+  <associatedDefect rdf:resource="#Dross"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">critical overhang</rdfs:comment>
+  <hasOverhangAngle rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</hasOverhangAngle>
+  <isSupported rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isSupported>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P2">
+  <rdf:type rdf:resource="#Part"/>
+  <madeOf rdf:resource="#Ti6Al4V"/>
+  <builtWith rdf:resource="#PPS_Ti6Al4V"/>
+  <hasFace rdf:resource="#P2_F1"/>
+  <hasFace rdf:resource="#P2_F2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P2_F1">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#Overhang"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">control: supported</rdfs:comment>
+  <hasOverhangAngle rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</hasOverhangAngle>
+  <isSupported rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isSupported>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P2_F2">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#ThinWall"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">control: above minimum</rdfs:comment>
+  <hasLocalThickness rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</hasLocalThickness>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P3">
+  <rdf:type rdf:resource="#Part"/>
+  <madeOf rdf:resource="#Ti6Al4V"/>
+  <builtWith rdf:resource="#PPS_Ti6Al4V"/>
+  <hasFace rdf:resource="#P3_F1"/>
+  <hasFace rdf:resource="#P3_F2"/>
+  <hasFace rdf:resource="#P3_F3"/>
+  <violates rdf:resource="#DR_CavityEscape"/>
+  <violates rdf:resource="#DR_OverhangAngle"/>
+  <violates rdf:resource="#DR_MinWall"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P3_F1">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#Overhang"/>
+  <rdf:type rdf:resource="#CriticalOverhang"/>
+  <associatedDefect rdf:resource="#Dross"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">critical overhang</rdfs:comment>
+  <hasOverhangAngle rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</hasOverhangAngle>
+  <isSupported rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isSupported>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P3_F2">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#ThinWall"/>
+  <associatedDefect rdf:resource="#Warpage"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">below minimum</rdfs:comment>
+  <hasLocalThickness rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.3</hasLocalThickness>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P3_F3">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#EnclosedCavity"/>
+  <associatedDefect rdf:resource="#TrappedPowder"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">no escape holes (asserted)</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P4">
+  <rdf:type rdf:resource="#Part"/>
+  <madeOf rdf:resource="#AlSi10Mg"/>
+  <builtWith rdf:resource="#PPS_AlSi10Mg"/>
+  <hasFace rdf:resource="#P4_F1"/>
+  <hasFace rdf:resource="#P4_F2"/>
+  <violates rdf:resource="#DR_MinWall"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P4_F1">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#Overhang"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">control: above critical angle</rdfs:comment>
+  <hasOverhangAngle rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasOverhangAngle>
+  <isSupported rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isSupported>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P4_F2">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#ThinWall"/>
+  <associatedDefect rdf:resource="#Warpage"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">below minimum for AlSi10Mg</rdfs:comment>
+  <hasLocalThickness rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.45</hasLocalThickness>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P5">
+  <rdf:type rdf:resource="#Part"/>
+  <madeOf rdf:resource="#IN718"/>
+  <builtWith rdf:resource="#PPS_IN718"/>
+  <hasFace rdf:resource="#P5_F1"/>
+  <hasFace rdf:resource="#P5_F2"/>
+  <violates rdf:resource="#DR_CornerFillet"/>
+  <violates rdf:resource="#DR_MinWall"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P5_F1">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#ThinWall"/>
+  <associatedDefect rdf:resource="#Cracking"/>
+  <associatedDefect rdf:resource="#Warpage"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">below minimum; cracking observed (asserted)</rdfs:comment>
+  <hasLocalThickness rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.3</hasLocalThickness>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P5_F2">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#SharpCorner"/>
+  <associatedDefect rdf:resource="#Cracking"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">no fillet (asserted)</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P6">
+  <rdf:type rdf:resource="#Part"/>
+  <madeOf rdf:resource="#Ti6Al4V"/>
+  <builtWith rdf:resource="#PPS_Ti6Al4V"/>
+  <hasFace rdf:resource="#P6_F1"/>
+  <hasFace rdf:resource="#P6_F2"/>
+  <violates rdf:resource="#DR_MinHole"/>
+  <violates rdf:resource="#DR_MinWall"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P6_F1">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#ThinWall"/>
+  <associatedDefect rdf:resource="#Warpage"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">below minimum</rdfs:comment>
+  <hasLocalThickness rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.35</hasLocalThickness>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P6_F2">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#SmallHole"/>
+  <associatedDefect rdf:resource="#HoleClosure"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0.8 mm diameter (asserted)</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P7">
+  <rdf:type rdf:resource="#Part"/>
+  <madeOf rdf:resource="#AlSi10Mg"/>
+  <builtWith rdf:resource="#PPS_AlSi10Mg"/>
+  <hasFace rdf:resource="#P7_F1"/>
+  <hasFace rdf:resource="#P7_F2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P7_F1">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#Overhang"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">control: isSupported unknown (open world)</rdfs:comment>
+  <hasOverhangAngle rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</hasOverhangAngle>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P7_F2">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#EnclosedCavity"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">control: has escape holes</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P8">
+  <rdf:type rdf:resource="#Part"/>
+  <madeOf rdf:resource="#IN718"/>
+  <builtWith rdf:resource="#PPS_IN718"/>
+  <hasFace rdf:resource="#P8_F1"/>
+  <hasFace rdf:resource="#P8_F2"/>
+  <violates rdf:resource="#DR_OverhangAngle"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P8_F1">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#Overhang"/>
+  <rdf:type rdf:resource="#CriticalOverhang"/>
+  <associatedDefect rdf:resource="#Dross"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">critical overhang</rdfs:comment>
+  <hasOverhangAngle rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.0</hasOverhangAngle>
+  <isSupported rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isSupported>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P8_F2">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#SharpCorner"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">control: filleted</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P9">
+  <rdf:type rdf:resource="#Part"/>
+  <madeOf rdf:resource="#AlSi10Mg"/>
+  <builtWith rdf:resource="#PPS_AlSi10Mg"/>
+  <hasFace rdf:resource="#P9_F1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P9_F1">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#Overhang"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">control: boundary, lessThan is strict</rdfs:comment>
+  <hasOverhangAngle rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">45.0</hasOverhangAngle>
+  <isSupported rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isSupported>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P10">
+  <rdf:type rdf:resource="#Part"/>
+  <madeOf rdf:resource="#IN718"/>
+  <builtWith rdf:resource="#PPS_IN718"/>
+  <hasFace rdf:resource="#P10_F1"/>
+  <hasFace rdf:resource="#P10_F2"/>
+  <violates rdf:resource="#DR_MinHole"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P10_F1">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#SmallHole"/>
+  <associatedDefect rdf:resource="#HoleClosure"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0.8 mm diameter (asserted)</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P10_F2">
+  <rdf:type rdf:resource="#Face"/>
+  <instanceOfFeature rdf:resource="#ThinWall"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">control: above minimum</rdfs:comment>
+  <hasLocalThickness rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</hasLocalThickness>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#f"/>
+
+<swrl:Variable rdf:about="urn:swrl#p"/>
+
+<swrl:Variable rdf:about="urn:swrl#m"/>
+
+<swrl:Variable rdf:about="urn:swrl#a"/>
+
+<swrl:Variable rdf:about="urn:swrl#c"/>
+
+<swrl:Variable rdf:about="urn:swrl#t"/>
+
+<swrl:Variable rdf:about="urn:swrl#tmin"/>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Part"/>
+    <rdf:Description rdf:about="#Face"/>
+    <rdf:Description rdf:about="#Feature"/>
+    <rdf:Description rdf:about="#Material"/>
+    <rdf:Description rdf:about="#ProcessParameterSet"/>
+    <rdf:Description rdf:about="#Defect"/>
+    <rdf:Description rdf:about="#DesignRule"/>
+    <rdf:Description rdf:about="#RedesignAction"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
