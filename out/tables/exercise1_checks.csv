@@ -1,0 +1,24 @@
+check,quantity,value
+1,"g_oh cube, b=+z",0.0
+1,"g_oh ledge, b=+z",0.08327552451072968
+1,"g_oh ledge, hand 100/(650*sqrt3+75)",0.08327552451072968
+1,|computed - hand|,0.0
+2,"g_oh smooth ledge, kappa=5",0.07315251811416326
+2,"|smooth - hard|, kappa=5",0.010123006396566422
+2,"g_oh smooth ledge, kappa=10",0.06963239844250668
+2,"|smooth - hard|, kappa=10",0.013643126068223002
+2,"g_oh smooth ledge, kappa=20",0.07994592342986537
+2,"|smooth - hard|, kappa=20",0.0033296010808643167
+2,"g_oh smooth ledge, kappa=50",0.08324604708342517
+2,"|smooth - hard|, kappa=50",2.9477427304511195e-05
+2,"g_oh smooth ledge, kappa=100",0.08327551406907718
+2,"|smooth - hard|, kappa=100",1.0441652500969845e-08
+2,"g_oh smooth ledge, kappa=1000",0.08327552451072968
+2,"|smooth - hard|, kappa=1000",0.0
+2,"g_oh smooth ledge, kappa=10000",0.08327552451072968
+2,"|smooth - hard|, kappa=10000",0.0
+3,g_cav sealed sphere,0.127436390038874
+3,gate 1[g_cav>0] sealed sphere,1.0
+3,g_cav sphere + 2 mm drain,0.0
+3,gate 1[g_cav>0] sphere + 2 mm drain,0.0
+3,"g_cav sealed, hand (4/3 pi 27)/(1000-36 pi)",0.12751944498522844

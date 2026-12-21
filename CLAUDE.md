@@ -1,0 +1,42 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project status
+
+Early-stage doctoral research codebase (DfAM Lab, Mechanical Engineering). As of this writing `src/` and `out/` are empty and there are no commits: no package layout, build config, or tests exist yet. Update this file once real structure lands.
+
+The project's specification lives in `docs/DfAM_KG_Study_Guide.pdf`: *Knowledge Graph-Based Manufacturability Assessment for Early-Stage Design Decision Support in Laser Powder Bed Fusion (LPBF)*. Treat it as the source of truth for terminology and method. Its research objectives map naturally onto code modules:
+
+- **O1: Manufacturability index.** Geometry metrics (overhang area fraction, support volume ratio, thin-feature fraction, enclosed-cavity indicator, cross-section variation / heat accumulation, shape complexity) and process metrics are normalised, weighted with MCDM (AHP, entropy/CRITIC, or data-driven calibration), aggregated, calibrated with uncertainty, and checked with global sensitivity analysis.
+- **O2: LPBF manufacturability ontology.** Description-logic ontology scoped by competency questions, reusing existing ontologies, with LLM-assisted extraction followed by formalisation and evaluation.
+- **O3: Hybrid KG + GNN model.** Face-adjacency graphs from B-rep models are lifted into a heterogeneous knowledge graph, and relational/heterogeneous message passing learns on it. It uses rule-consistency regularisation, learning-to-rank, small-data strategies, uncertainty quantification, and post-hoc explanations turned into redesign suggestions.
+- **O4: Validation and benchmarking.** Standard benchmark artefacts plus design variants, with accuracy metrics, baselines/ablations, and statistical tests.
+
+**Critical pitfall (study guide §5.5 and §7): circularity / target leakage between the O1 index (UMI) and the GNN.** If labels are UMI values, the GNN only learns to reproduce a formula. If the UMI is a node attribute and labels are build outcomes, accuracy can come from the UMI alone. The guide's remedies are:
+
+- Use build outcomes as the only evaluation target. Here these are the synthetic hidden-truth outcomes, never UMI values.
+- Calibrate UMI weights inside the training folds (nested).
+- Report models both with and without the UMI as input.
+- Treat UMI labels for unbuilt designs as weak supervision only.
+- Include a strong tabular baseline.
+
+## Strict project rules
+
+- Follow the notation of the study guide (3 Dec 2026): alternative a = (Omega, b, p, c), UMI eq. 1.1, overhang fraction eq. 3.2, GNN training eq. 1.3.
+- Units: mm, degrees. Build direction b = +z unless stated. Critical overhang angle 45 deg.
+- All data are synthetic with a known hidden truth; save the generator seed with every dataset.
+- Never use the same builds to calibrate the UMI and to test the GNN (study guide §5.5): calibrate inside the training folds only.
+- Every script runs from the command line; figures go to `out/fig/`, tables to `out/tables/`.
+- Write a pytest test for every function that computes a number.
+
+## Environment
+
+- Windows, Python 3.13, local virtualenv at `.venv/` (no requirements file yet; run `.venv/Scripts/python.exe -m pip freeze` to see versions).
+- Run Python as `.venv/Scripts/python.exe ...` (Git Bash) or `.\.venv\Scripts\python.exe ...` (PowerShell).
+- Installed stack, matching the objectives:
+  - CAD/geometry: `cadquery` (OCP/OpenCascade B-rep), `trimesh`, `ezdxf`, `vtk`/`trame`
+  - KG/ontology: `rdflib`, `owlready2`, `networkx`
+  - Learning: `torch`, `torch_geometric`, `scikit-learn`
+  - Index/sensitivity: `SALib`, `scipy`, `nlopt`, `casadi`, `numba`, `pandas`
+  - Tests: `pytest` (run all with `.venv/Scripts/python.exe -m pytest`; run one with `... -m pytest path/to/test_file.py::test_name`)
